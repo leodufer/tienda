@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cargando Tienda... - VendaFácil</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    /* Cart Panel styles */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 400px;
+      max-width: 100%;
+      height: 100%;
+      background: var(--bg-surface-opaque);
+      border-left: 1px solid var(--border-color);
+      box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+      z-index: 150;
+      transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 32px 24px;
+    }
+
+    .cart-drawer.active {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .cart-items-container {
+      flex-grow: 1;
+      overflow-y: auto;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      align-items: center;
+    }
+
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .cart-item-details {
+      flex-grow: 1;
+    }
+
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .store-hero {
+      text-align: center;
+      padding: 60px 0;
+      background: radial-gradient(circle at 50% 50%, rgba(var(--primary-hsl), 0.08) 0%, rgba(0,0,0,0) 80%);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .store-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      margin-bottom: 16px;
+      box-shadow: var(--glow-shadow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="/" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M15 2H9"></path><path d="M12 18h.01"></path></svg>
+        <span id="nav-store-name">Cargando Tienda...</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Inicio</a>
+        <a href="#" class="nav-link" id="nav-dashboard-link">Administrar</a>
+        <button class="theme-switch" id="theme-toggle" aria-label="Cambiar tema">🌓</button>
+        <button class="btn btn-secondary cart-icon-btn" id="open-cart-btn" aria-label="Ver carrito">
+          🛒 Carrito
+          <span class="cart-badge" id="cart-badge-qty">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Store Hero -->
+  <section class="store-hero">
+    <div class="container">
+      <img id="store-hero-logo" src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=500&auto=format&fit=crop&q=60" alt="Logo de la tienda" class="store-logo" style="display: none;">
+      <h1 id="store-title" class="hero-title" style="font-size: 40px; margin-bottom: 8px;">Cargando Tienda...</h1>
+      <p id="store-owner" style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">Por ...</p>
+      <p id="store-desc" class="hero-subtitle" style="font-size: 16px; max-width: 600px;">Cargando los detalles de la tienda...</p>
+    </div>
+  </section>
+
+  <!-- Products Catalog -->
+  <main class="container" style="padding: 60px 24px;">
+    <h2 style="font-family: 'Outfit'; font-size: 28px; margin-bottom: 8px;">Nuestros Productos</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 32px;">Elige los artículos que deseas y añádelos a tu carrito.</p>
+
+    <div class="products-grid" id="store-products-grid">
+      <!-- Loaded dynamically -->
+      <p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">Cargando catálogo...</p>
+    </div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Tu Pedido</h3>
+      <button class="close-modal" id="close-cart-btn">&times;</button>
+    </div>
+    
+    <div class="cart-items-container" id="cart-items-container">
+      <p style="color: var(--text-muted); font-style: italic; text-align: center; margin-top: 40px;">El carrito está vacío.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-price">$0.00</span>
+      </div>
+      <button class="btn btn-primary" id="checkout-btn" style="width: 100%;" disabled>Proceder al Pago</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkout-modal">
+    <div class="card modal-content">
+      <div class="modal-header">
+        <h3>Completar Pedido</h3>
+        <button class="close-modal" id="close-checkout-modal">&times;</button>
+      </div>
+      <form id="checkout-form" novalidate>
+        <div class="form-group">
+          <label for="customer-name">Nombre Completo *</label>
+          <input type="text" id="customer-name" class="form-input" required minlength="3" placeholder="Ej. Ana Gómez">
+          <span class="validation-message">Por favor introduce tu nombre (mínimo 3 letras).</span>
+        </div>
+        <div class="form-group">
+          <label for="customer-email">Correo Electrónico *</label>
+          <input type="email" id="customer-email" class="form-input" required placeholder="Ej. ana@correo.com">
+          <span class="validation-message">Por favor introduce un correo electrónico válido.</span>
+        </div>
+        <div style="margin-top: 24px; display: flex; gap: 16px;">
+          <button type="button" class="btn btn-secondary" id="cancel-checkout-btn" style="flex: 1;">Cancelar</button>
+          <button type="submit" class="btn btn-accent" id="confirm-order-btn" style="flex: 1;">Confirmar Compra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 VendaFácil. Todos los derechos reservados. Tienda alojada en la plataforma.</p>
+    </div>
+  </footer>
+
+  <script src="/js/store.js"></script>
+</body>
+</html>

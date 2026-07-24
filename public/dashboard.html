@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Control - VendaFácil</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    @media (min-width: 900px) {
+      .dashboard-container {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .public-url-box {
+      background: rgba(var(--primary-hsl), 0.1);
+      border: 1px dashed var(--primary);
+      padding: 16px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .url-text {
+      font-family: monospace;
+      font-size: 14px;
+      color: var(--primary-light);
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="/" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M15 2H9"></path><path d="M12 18h.01"></path></svg>
+        <span id="nav-store-name">Panel de Control</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Inicio</a>
+        <a href="#" class="nav-link" id="view-store-link" target="_blank">Ver Tienda ↗</a>
+        <button class="theme-switch" id="theme-toggle" aria-label="Cambiar tema">🌓</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="padding: 60px 24px;">
+    <!-- Title Section -->
+    <div style="margin-bottom: 32px;">
+      <h1 id="dashboard-title" class="hero-title" style="font-size: 36px; text-align: left; margin-bottom: 8px;">Panel de Control</h1>
+      <p id="dashboard-subtitle" style="color: var(--text-secondary);">Gestiona tus ventas, visualiza pedidos y añade nuevos productos.</p>
+    </div>
+
+    <!-- Public Store URL Box -->
+    <div class="public-url-box">
+      <div>
+        <strong style="display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 4px;">Enlace público de tu tienda:</strong>
+        <span class="url-text" id="store-public-url">https://vendafacil.com/store/cargando</span>
+      </div>
+      <button class="btn btn-secondary copy-btn" id="copy-url-btn">Copiar</button>
+    </div>
+
+    <!-- Summary Widgets -->
+    <div class="dashboard-grid">
+      <div class="card widget">
+        <div class="widget-title">Ingresos Totales</div>
+        <div class="widget-value" id="stat-revenue">$0.00</div>
+      </div>
+      <div class="card widget">
+        <div class="widget-title">Pedidos Recibidos</div>
+        <div class="widget-value" id="stat-orders">0</div>
+      </div>
+      <div class="card widget">
+        <div class="widget-title">Productos en Catálogo</div>
+        <div class="widget-value" id="stat-products">0</div>
+      </div>
+    </div>
+
+    <div class="dashboard-container">
+      <!-- Left side: Orders list -->
+      <div>
+        <h2 style="font-family: 'Outfit'; font-size: 24px; margin-bottom: 20px;">Pedidos Recibidos</h2>
+        <div class="card" style="padding: 0; overflow: hidden;">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Productos</th>
+                  <th>Total</th>
+                  <th>Fecha</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body">
+                <tr>
+                  <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 40px;">Cargando pedidos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Add product form -->
+      <div>
+        <h2 style="font-family: 'Outfit'; font-size: 24px; margin-bottom: 20px;">Nuevo Producto</h2>
+        <div class="card">
+          <form id="dashboard-product-form" novalidate>
+            <div class="form-group">
+              <label for="prod-name">Nombre del Producto *</label>
+              <input type="text" id="prod-name" class="form-input" required minlength="2" placeholder="Ej. Chocolate Caliente">
+              <span class="validation-message">Ingresa el nombre del producto (mínimo 2 letras).</span>
+            </div>
+            <div class="form-group">
+              <label for="prod-price">Precio *</label>
+              <input type="number" id="prod-price" class="form-input" required min="0.01" step="0.01" placeholder="Ej. 4.99">
+              <span class="validation-message">Ingresa un precio válido mayor a 0.</span>
+            </div>
+            <div class="form-group">
+              <label for="prod-desc">Descripción</label>
+              <textarea id="prod-desc" class="form-input" rows="3" placeholder="Descripción corta del producto..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="prod-image">Imagen (URL)</label>
+              <input type="url" id="prod-image" class="form-input" placeholder="https://ejemplo.com/producto.jpg">
+              <span class="validation-message">Ingresa una URL válida de imagen.</span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;">Añadir Producto</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 VendaFácil. Todos los derechos reservados. Panel de control privado.</p>
+    </div>
+  </footer>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

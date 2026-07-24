@@ -1,0 +1,14 @@
+{
+  "name": "ventas-tiendas",
+  "version": "1.0.0",
+  "description": "Aplicación de creación de tiendas y ventas de productos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "type": "module"
+}

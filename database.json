@@ -1,0 +1,55 @@
+{
+  "stores": {
+    "boutique-de-virux": {
+      "id": "boutique-de-virux",
+      "name": "Boutique de Virux",
+      "description": "Ropa premium",
+      "owner": "Virux",
+      "logoUrl": "",
+      "products": [
+        {
+          "id": "p-1784936699455-0",
+          "name": "Camisa Elegante",
+          "price": 49.99,
+          "description": "Camisa de lino italiano",
+          "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60"
+        }
+      ],
+      "orders": [
+        {
+          "id": "o-1784936918374",
+          "customerName": "Comprador de Prueba",
+          "customerEmail": "prueba@comprador.com",
+          "items": [
+            {
+              "productId": "p-1784936699455-0",
+              "name": "Camisa Elegante",
+              "price": 49.99,
+              "quantity": 1
+            }
+          ],
+          "total": 49.99,
+          "status": "Pendiente",
+          "createdAt": "2026-07-24T23:48:38.374Z"
+        },
+        {
+          "id": "o-1784937115239",
+          "customerName": "Oscar Duarte",
+          "customerEmail": "prueba@comprador.com",
+          "items": [
+            {
+              "productId": "p-1784936699455-0",
+              "name": "Camisa Elegante",
+              "price": 49.99,
+              "quantity": 1
+            }
+          ],
+          "total": 49.99,
+          "status": "Pendiente",
+          "createdAt": "2026-07-24T23:51:55.239Z"
+        }
+      ],
+      "createdAt": "2026-07-24T23:44:59.455Z"
+    }
+  }
+}
