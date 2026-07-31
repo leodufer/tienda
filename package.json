@@ -5,10 +5,16 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run"
   },
   "dependencies": {
-    "express": "^4.19.2"
+    "express": "^4.19.2",
+    "gremlins.js": "^2.2.0"
   },
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "cypress": "^15.19.0"
+  }
 }

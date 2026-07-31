@@ -50,6 +50,209 @@
         }
       ],
       "createdAt": "2026-07-24T23:44:59.455Z"
+    },
+    "tienda-pedido-test": {
+      "id": "tienda-pedido-test",
+      "name": "Tienda Pedido Test",
+      "description": "Tienda para probar pedidos",
+      "owner": "Test Owner",
+      "logoUrl": "",
+      "products": [
+        {
+          "id": "p-1785526068730-0",
+          "name": "Producto a Comprar",
+          "price": 15,
+          "description": "Un buen producto",
+          "image": ""
+        }
+      ],
+      "orders": [
+        {
+          "id": "o-1785526070687",
+          "customerName": "Cliente de Prueba",
+          "customerEmail": "cliente@prueba.com",
+          "items": [
+            {
+              "productId": "p-1785526068730-0",
+              "name": "Producto a Comprar",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 15,
+          "status": "Pendiente",
+          "createdAt": "2026-07-31T19:27:50.687Z"
+        },
+        {
+          "id": "o-1785526151970",
+          "customerName": "Cliente de Prueba",
+          "customerEmail": "cliente@prueba.com",
+          "items": [
+            {
+              "productId": "p-1785526068730-0",
+              "name": "Producto a Comprar",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 15,
+          "status": "Pendiente",
+          "createdAt": "2026-07-31T19:29:11.970Z"
+        },
+        {
+          "id": "o-1785526326686",
+          "customerName": "Cliente de Prueba",
+          "customerEmail": "cliente@prueba.com",
+          "items": [
+            {
+              "productId": "p-1785526068730-0",
+              "name": "Producto a Comprar",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 15,
+          "status": "Pendiente",
+          "createdAt": "2026-07-31T19:32:06.686Z"
+        },
+        {
+          "id": "o-1785526399322",
+          "customerName": "Cliente de Prueba",
+          "customerEmail": "cliente@prueba.com",
+          "items": [
+            {
+              "productId": "p-1785526068730-0",
+              "name": "Producto a Comprar",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 15,
+          "status": "Pendiente",
+          "createdAt": "2026-07-31T19:33:19.322Z"
+        },
+        {
+          "id": "o-1785526466726",
+          "customerName": "Cliente de Prueba",
+          "customerEmail": "cliente@prueba.com",
+          "items": [
+            {
+              "productId": "p-1785526068730-0",
+              "name": "Producto a Comprar",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 15,
+          "status": "Pendiente",
+          "createdAt": "2026-07-31T19:34:26.726Z"
+        }
+      ],
+      "createdAt": "2026-07-31T19:27:48.730Z"
+    },
+    "tienda-producto-test": {
+      "id": "tienda-producto-test",
+      "name": "Tienda Producto Test",
+      "description": "Tienda para probar creación de productos",
+      "owner": "Test Owner",
+      "logoUrl": "",
+      "products": [
+        {
+          "id": "p-1785526153905",
+          "name": "Nuevo Producto Dashboard",
+          "price": 50,
+          "description": "Descripción del nuevo producto",
+          "image": ""
+        },
+        {
+          "id": "p-1785526328605",
+          "name": "Nuevo Producto Dashboard",
+          "price": 50,
+          "description": "Descripción del nuevo producto",
+          "image": ""
+        },
+        {
+          "id": "p-1785526540739",
+          "name": "Nuevo Producto Dashboard",
+          "price": 50,
+          "description": "Descripción del nuevo producto",
+          "image": ""
+        }
+      ],
+      "orders": [],
+      "createdAt": "2026-07-31T19:27:51.359Z"
+    },
+    "mi-tienda-cypress": {
+      "id": "mi-tienda-cypress",
+      "name": "Mi Tienda Cypress",
+      "description": "Una tienda de prueba automatizada",
+      "owner": "Cypress User",
+      "logoUrl": "",
+      "products": [
+        {
+          "id": "p-1785526078754-0",
+          "name": "Producto Cypress",
+          "price": 25.5,
+          "description": "Un producto excelente.",
+          "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60"
+        }
+      ],
+      "orders": [],
+      "createdAt": "2026-07-31T19:27:58.754Z"
+    },
+    "mi-tienda-cypress-1785526198882": {
+      "id": "mi-tienda-cypress-1785526198882",
+      "name": "Mi Tienda Cypress 1785526198882",
+      "description": "Una tienda de prueba automatizada",
+      "owner": "Cypress User",
+      "logoUrl": "",
+      "products": [
+        {
+          "id": "p-1785526201807-0",
+          "name": "Producto Cypress",
+          "price": 25.5,
+          "description": "Un producto excelente.",
+          "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60"
+        }
+      ],
+      "orders": [],
+      "createdAt": "2026-07-31T19:30:01.807Z"
+    },
+    "mi-tienda-cypress-1785526329259": {
+      "id": "mi-tienda-cypress-1785526329259",
+      "name": "Mi Tienda Cypress 1785526329259",
+      "description": "Una tienda de prueba automatizada",
+      "owner": "Cypress User",
+      "logoUrl": "",
+      "products": [
+        {
+          "id": "p-1785526331875-0",
+          "name": "Producto Cypress",
+          "price": 25.5,
+          "description": "Un producto excelente.",
+          "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60"
+        }
+      ],
+      "orders": [],
+      "createdAt": "2026-07-31T19:32:11.875Z"
+    },
+    "mi-tienda-cypress-1785526521786": {
+      "id": "mi-tienda-cypress-1785526521786",
+      "name": "Mi Tienda Cypress 1785526521786",
+      "description": "Una tienda de prueba automatizada",
+      "owner": "Cypress User",
+      "logoUrl": "",
+      "products": [
+        {
+          "id": "p-1785526524318-0",
+          "name": "Producto Cypress",
+          "price": 25.5,
+          "description": "Un producto excelente.",
+          "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60"
+        }
+      ],
+      "orders": [],
+      "createdAt": "2026-07-31T19:35:24.318Z"
     }
   }
 }

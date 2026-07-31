@@ -12,6 +12,7 @@ const DB_FILE = path.join(__dirname, 'database.json');
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/node_modules', express.static(path.join(__dirname, 'node_modules')));
 
 // Helper to read database
 function readDB() {
